@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles and variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #f4f7f6;
+            --text-color: #2d3436;
+            --light-text-color: #ecf0f1;
+            --card-bg: #fff;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Basic resets and font setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 10px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('school.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 6rem 1rem;
+            position: relative;
+            z-index: 1;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-buttons a {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--secondary-color);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 4rem 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            margin: 1rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-container a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        .card {
+            background-color: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: var(--card-bg);
+                box-shadow: var(--box-shadow);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 1rem 0;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div style="display: flex; align-items: center;">
+            <!-- Logo Space -->
+            <div class="logo-placeholder">BOJ</div>
+            <span class="logo-title">College</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="addmission.html">Admissions</a>
+            <a href="academic.html">Academics</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            &#9776; <!-- Hamburger Icon -->
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>About Our School</h1>
+                <p> BOJ-College is a vibrant academic community dedicated to fostering innovation, critical thinking,
+                    and
+                    social responsibility.
+                    Learn about our history, our values, and the people who make our college a special place.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <h2>Our Mission & Vision</h2>
+                <p>
+                    Our mission is to provide an inclusive and transformative educational experience that prepares
+                    students to excel in their chosen fields and contribute positively to society. We are committed to
+                    academic excellence, innovative research, and a culture of continuous learning.
+                    Our vision is to be a leading institution recognized for our dedication to student success,
+                    groundbreaking research, and our role in shaping a better future.
+                </p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <h2>Our History</h2>
+                <p>
+                    The Founding Years
+                    Founded in 1985 by a group of visionary educators, BOJ-College began with a simple goal: to provide
+                    accessible, high-quality education. The first class consisted of just 50 students and a handful of
+                    dedicated faculty members.
+                    Growth and Expansion
+                    Over the years, the college expanded its academic offerings, introduced new faculties, and invested
+                    in state-of-the-art facilities. We became a hub for research and innovation, attracting students and
+                    faculty from around the globe.
+                    Today and Tomorrow
+                    Today, we are proud to be a diverse community of learners and leaders. We continue to evolve,
+                    embracing new technologies and pedagogical methods to ensure our students are prepared for the
+                    future.
+                </p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <h2>Our Core Values</h2>
+                <p>
+                    Integrity
+                    We uphold the highest standards of academic honesty and ethical conduct. We believe in transparency,
+                    fairness, and doing the right thing, even when no one is watching.
+                    Inclusivity
+                    Our community is a melting pot of cultures, ideas, and backgrounds. We celebrate diversity and are
+                    committed to creating a welcoming environment where every individual feels valued and respected.
+                    Innovation
+                    We encourage our students and faculty to challenge the status quo and explore new ideas. Through our
+                    research and academic programs, we aim to be at the forefront of discovery and technological
+                    advancement.
+                    Community Engagement
+                    Education extends beyond the classroom. We actively encourage our community to get involved in local
+                    service projects and initiatives that make a positive impact on the world.
+                </p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <center><img src="p1.jpg" width="200" alt=""></center>
+                <h2>A Message from Our President</h2>
+                <p>
+                    A Message from Our President
+                    "Welcome to BOJ-College! We are more than just an institution; we are a family dedicated to learning,
+                    growth, and making a difference. We are excited for you to be a part of our journey and help us
+                    build a brighter future, together."
+
+                    Bola Ahmed Tinubu, President
+                </p>
+            </div>
+        </section>
+    <footer>
+        <p>&copy; 2024 College. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            mobileMenu.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

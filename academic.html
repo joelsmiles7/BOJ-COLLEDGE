@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles and variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #f4f7f6;
+            --text-color: #2d3436;
+            --light-text-color: #ecf0f1;
+            --card-bg: #fff;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Basic resets and font setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 10px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section for Academics */
+        .hero {
+            background-image: url('school.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 4rem 1rem;
+            position: relative;
+            z-index: 1;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 4rem 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            margin: 1rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .program-card {
+            background-color: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-card img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .program-card p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .program-card a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Key Facts Section */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .fact-item {
+            background-color: var(--secondary-color);
+            color: var(--light-text-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .fact-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-item p {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--light-text-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: var(--card-bg);
+                box-shadow: var(--box-shadow);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 1rem 0;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div style="display: flex; align-items: center;">
+            <!-- Logo Space -->
+            <div class="logo-placeholder">BOJ</div>
+            <span class="logo-title">College</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="addmission.html">Admissions</a>
+            <a href="academic.html">Academics</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            &#9776; <!-- Hamburger Icon -->
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Academics</h1>
+        </section>
+        <section class="section">
+            <div class="container">
+                <h2>Our Approach to Learning</h2>
+                <p>
+                    At our college, we believe in a holistic approach to education. Our rigorous academic programs are
+                    designed to challenge students to think critically, solve complex problems, and innovate. We offer a
+                    wide range of majors and minors, supported by world-class faculty and state-of-the-art facilities.
+                </p>
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <h3>15:1</h3>
+                        <p>Student-to-Faculty Ratio</p>
+                    </div>
+                    <div class="fact-item">
+                        <h3>98%</h3>
+                        <p>Placement Rate</p>
+                    </div>
+                    <div class="fact-item">
+                        <h3>30+</h3>
+                        <p>Majors & Minors</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Departments & Programs</h2>
+                <div class="grid-container">
+                    <!-- Program Card: Engineering -->
+                    <div class="program-card">
+                        <img src="engine.jpg" alt="Engineering icon">
+                        <h3>School of Engineering</h3>
+                        <p>
+                            From robotics to renewable energy, our engineering programs prepare students to be the
+                            innovators of tomorrow.
+                        </p>
+                        <a href="engine.html">Explore &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: Arts & Humanities -->
+                    <div class="program-card">
+                        <img src="art.jpg" alt="Arts icon">
+                        <h3>College of Arts & Humanities</h3>
+                        <p>
+                            Dive into a world of creativity and critical analysis, with programs in literature, history,
+                            and fine arts.
+                        </p>
+                        <a href="arthum.html">Explore &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: Business -->
+                    <div class="program-card">
+                        <img src="buisn.jpg" alt="Business icon">
+                        <h3>School of Business</h3>
+                        <p>
+                            Our business curriculum focuses on leadership, ethics, and global markets to give you a
+                            competitive edge.
+                        </p>
+                        <a href="buis.html">Explore &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: Sciences -->
+                    <div class="program-card">
+                        <img src="science.jpg" alt="Science icon">
+                        <h3>Faculty of Sciences</h3>
+                        <p>
+                            Conduct hands-on research in our advanced labs and contribute to groundbreaking scientific
+                            discoveries.
+                        </p>
+                        <a href="facscience.html">Explore &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: Sciences -->
+                    <div class="program-card">
+                        <img src="law.jpg" alt="Science icon">
+                        <h3>Faculty of Law</h3>
+                        <p>
+                            For legal education.
+                        </p>
+                        <a href="law.html">Explore &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: Sciences -->
+                    <div class="program-card">
+                        <img src="sociol.jpg" alt="Science icon">
+                        <h3>Faculty of Social Sciences</h3>
+                        <p>
+                            Broadly covers pure sciences like Physics, Chemistry, Biology, & Mathematics.
+                        </p>
+                        <a href="facSs.html">Explore &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Research & Innovation</h2>
+                <p>
+                    Our institution is a hub for research and innovation. We provide students with opportunities to work
+                    alongside faculty on projects that address real-world challenges, from climate change to public
+                    health.
+                </p>
+                <p>
+                    Our research centers and labs are equipped with the latest technology, fostering an environment
+                    where ideas can flourish and discoveries can be made.
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 College. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            mobileMenu.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

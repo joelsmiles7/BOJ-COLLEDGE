@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles and variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #f4f7f6;
+            --text-color: #2d3436;
+            --light-text-color: #ecf0f1;
+            --card-bg: #fff;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Basic resets and font setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 10px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('school.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 6rem 1rem;
+            position: relative;
+            z-index: 1;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-buttons a {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--secondary-color);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 4rem 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            margin: 1rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-container a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        .card {
+            background-color: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .section-event a{
+            font-weight: 700;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: .5s ease-in;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: var(--card-bg);
+                box-shadow: var(--box-shadow);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 1rem 0;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+
+<body>
+    <header>
+        <div style="display: flex; align-items: center;">
+            <!-- Logo Space -->
+            <div class="logo-placeholder">BOJ</div>
+            <span class="logo-title">College</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="addmission.html">Admissions</a>
+            <a href="academic.html">Academics</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            &#9776; <!-- Hamburger Icon -->
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Community Service of Our Campus</h1>
+                <p>
+                    Make a tangible difference in our community through our numerous volunteer and outreach programs.
+                    <br>Our mission is to foster a spirit of giving and social responsibility among our students.
+                </p>
+            </div>
+        </section>
+        <!-- Mission & Philosophy -->
+        <section class="section">
+            <div class="container">
+                <h2>Our Commitment to the Community</h2>
+                <p>
+                    At COLLEGE, we believe that education extends beyond the classroom.
+                    <br>Our community service initiatives are designed to connect students with local organizations,
+                    <br>providing them with hands-on experience and a deeper understanding of real-world challenges.
+                    <br>We empower students to become compassionate leaders who are committed to creating positive
+                    change.
+                </p>
+                <p>
+                    Whether it's tutoring local youth, participating in environmental cleanups,
+                    <br>or supporting food drives,
+                    <br>there's an opportunity for everyone to contribute.
+                </p>
+            </div>
+            <center>
+                <div>
+                    <img src="https://placehold.co/400x250/2ecc71/ffffff?text=Business" alt="Business">
+                </div>
+            </center>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section class="section">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="grid-container">
+                    <!-- Program Card: Mentorship -->
+                    <div class="program-card">
+                        <img src="https://placehold.co/80x80/2c3e50/ffffff?text=ENG" alt="Engineering icon">
+                        <h3>Youth Mentorship Program</h3>
+                        <p>
+                            Volunteer to mentor local high school students, providing academic support and career
+                            guidance.
+                            A great opportunity to share your knowledge and inspire the next generation.
+                        </p>
+                        <a href="learn.html">Learn More &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: park restore initiate -->
+                    <div class="program-card">
+                        <img src="https://placehold.co/80x80/2c3e50/ffffff?text=ART" alt="Arts icon">
+                        <h3>Park Restoration Initiative</h3>
+                        <p>
+                            Join us in a monthly cleanup effort to restore and maintain our local parks and green
+                            spaces. Get your hands dirty for a cleaner, healthier community.
+                        </p>
+                        <a href="learn.html">Learn More &rarr;</a>
+                    </div>
+
+                    <!-- Program Card: school Bank support -->
+                    <div class="program-card">
+                        <img src="https://placehold.co/80x80/2c3e50/ffffff?text=BUS" alt="Business icon">
+                        <h3>School Bank Support</h3>
+                        <p>
+                            Assist in sorting and packing food donations at the local food bank. Your help ensures that
+                            families in need have access to nutritious meals.
+                        </p>
+                        <a href="learn.html">Learn More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- How to Get Involved -->
+        <section class="section">
+            <h2>
+                How to Get Involved
+            </h2>
+            <div>
+                <div>
+                    <div>
+                        1
+                    </div>
+                    <h3>
+                        Find a Project
+                    </h3>
+                    <p>
+                        Browse our list of ongoing projects and upcoming events to find one
+                        that fits your interests and schedule.
+                    </p>
+                </div>
+                <div>
+                    <div>
+                        2
+                    </div>
+                    <h3>
+                        Register to Volunteer
+                    </h3>
+                    <p>
+                        Sign up for a project or an event. We'll send you all the details
+                        you need to get started.
+                    </p>
+                </div>
+                <div>
+                    <div>
+                        3
+                    </div>
+                    <h3>
+                        Make a Difference
+                    </h3>
+                    <p>Join us for the event and see the positive impact you can have on
+                        the community.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials/Gallery -->
+        <section class="section">
+            <div class="container">
+                <h2>Stories from Our Volunteers</h2>
+                <div class="grid-container">
+                    <div class="card">
+                        <img src="https://placehold.co/400x250/3498db/ffffff?text=Engineering" alt="Engineering">
+                        <h3>Fred Falcon</h3>
+                        <p>"Volunteering with the mentorship program has been the most rewarding experience of my college career. I've not only helped someone, but I've also learned so much about myself."</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://placehold.co/400x250/e74c3c/ffffff?text=Arts" alt="Arts">
+                        <h3>Arther Hunan</h3>
+                        <p>"The park cleanup was a fantastic way to meet new people and give back to the city. It's amazing what a group of dedicated students can accomplish together."</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://placehold.co/400x250/2ecc71/ffffff?text=Business" alt="Business">
+                        <h3>Bowling Saheed</h3>
+                        <p>"The park cleanup was a fantastic way to meet new people and give back to the city. It's amazing what a group of dedicated students can accomplish together."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events section (can be updated with JS) -->
+        <section class="section-event">
+            <h2>
+                Upcoming Events
+            </h2>
+            <div>
+                <div>
+                    <!-- Events will be dynamically added here -->
+                    <div>
+                        <div>
+                            <span>OCT 20</span>
+                            <h3>Riverside Cleanup</h3>
+                            <p>10:00 AM - 1:00 PM</p>
+                        </div>
+                        <p>
+                            Join us in partnership with the local river conservancy for a day of cleaning up the
+                            riverbanks. Gloves and bags will be provided.
+                        </p>
+                        <a href="regicomm.html">Register</a>
+                    </div>
+                    <div>
+                        <div>
+                            <span>NOV 5</span>
+                            <h3>Habitat for Humanity</h3>
+                            <p>9:00 AM - 4:00 PM</p>
+                        </div>
+                        <p>
+                            Help build a home for a family in need. No prior construction experience required, just a
+                            willingness to work hard.
+                        </p>
+                        <a href="regicomm.html">Register</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 College. All rights reserved.</p>
+        </footer>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const navLinks = document.querySelector('.nav-links');
+
+                mobileMenu.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            });
+        </script>
+</body>
+
+</html>
